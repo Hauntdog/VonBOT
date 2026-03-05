@@ -1,0 +1,81 @@
+agent:
+  name: "Vonbot"
+  version: "1.0.0"
+  max_iterations: 10
+  timeout_seconds: 300
+
+llm:
+  ollama_base_url: "http://localhost:11434"
+  default_model: "phi3:mini"
+  fallback_model: "qwen2.5:3b"
+  temperature: 0.7
+  max_tokens: 4096
+  
+  # Model routing based on task type
+  task_models:
+    communicating: "qwen2.5:3b"
+    coding: "codellama:34b"
+    analysis: "llama3.3"
+    creative: "llama3.2"
+    quick: "phi3:mini"
+
+telegram:
+  parse_mode: "Markdown"
+  max_message_length: 4096
+  typing_action_duration: 3
+
+tools:
+  enabled:
+    - file_read
+    - file_write
+    - execute_python
+    - execute_bash
+    - web_search
+    - web_fetch
+    - image_analysis
+    
+  sandbox:
+    enabled: true
+    workspace_path: "./data/workspace"
+    allowed_extensions: [".py", ".js", ".txt", ".md", ".json", ".yaml", ".csv"]
+
+memory:
+  type: "chroma"
+  persist_directory: "./data/memory"
+  embedding_model: "nomic-embed-text"
+
+# Database configuration
+database:
+  path: "data/vonbot.db"
+  cleanup_days: 90
+  backup_enabled: false
+  max_database_size_mb: 100
+
+# Session management
+session:
+  timeout_minutes: 30
+  max_concurrent_users: 10
+
+# Paths configuration
+paths:
+  workspace_dir: "~/Documents/VonBot_Code"
+  log_dir: "data/logs"
+  temp_dir: "data/temp"
+  docs_dir: "data/docs"
+  database: "data/vonbot.db"
+
+# Security settings
+security:
+  allowed_file_extensions:
+    - .py
+    - .js
+    - .html
+    - .css
+    - .txt
+    - .md
+    - .json
+    - .yaml
+    - .yml
+  max_file_size_mb: 10
+  enable_code_execution: true
+  sandbox_mode: false
